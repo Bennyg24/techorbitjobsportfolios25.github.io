@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automation Engineer Portfolio - Chris Taylor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700;900&family=Roboto+Mono:wght@400;700&display=swap" rel-stylesheet>
+    <style>
+        /* --- Automation Engineer Design: Industrial, Technical, Red/Gray --- */
+        :root {
+            --ae-primary: #CC0000; /* Bold Red */
+            --ae-secondary: #99A3A4; /* Medium Gray */
+            --ae-background: #EAECEE;
+            --ae-dark: #2C3E50; /* Deep Gray/Metallic */
+            --ae-text: #333;
+            --ae-shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Chivo', sans-serif;
+            line-height: 1.7;
+            color: var(--ae-text);
+            background: var(--ae-background);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        a { text-decoration: none; color: var(--ae-primary); transition: color 0.3s; }
+        .section { padding: 80px 0; }
+
+        /* --- Header/Profile Area --- */
+        .ae-header {
+            background: var(--ae-dark);
+            color: white;
+            padding: 40px 0;
+            border-bottom: 5px solid var(--ae-primary);
+        }
+
+        .ae-profile-area {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+        }
+        
+        .ae-left-panel {
+            flex-shrink: 0;
+            width: 250px;
+            text-align: center;
+            padding-right: 40px;
+            border-right: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .ae-profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid var(--ae-primary);
+            object-fit: cover;
+            box-shadow: 0 0 15px rgba(204, 0, 0, 0.6);
+            margin-bottom: 15px;
+        }
+
+        .ae-contact-details {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.9em;
+            text-align: left;
+            margin-top: 15px;
+            padding-top: 15px;
+        }
+        .ae-contact-details p { margin: 5px 0; color: var(--ae-secondary); }
+
+        .ae-main-content { flex-grow: 1; }
+
+        #dynamicGreeting {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 1.2em;
+            color: var(--ae-primary);
+            margin-bottom: 5px;
+        }
+
+        .ae-header h1 {
+            font-family: 'Chivo', sans-serif;
+            font-size: 3.5em;
+            margin: 0 0 10px;
+            font-weight: 900;
+        }
+        .ae-header h2 {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 1.4em;
+            color: var(--ae-secondary);
+            margin-bottom: 20px;
+        }
+
+        /* --- Project Grid Styles --- */
+        .ae-projects-section {
+             background: white;
+             padding-top: 0;
+             padding-bottom: 60px;
+        }
+        .ae-project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .ae-project-card {
+            background: var(--ae-card-bg);
+            border-radius: 8px;
+            box-shadow: 0 5px 15px var(--ae-shadow);
+            overflow: hidden;
+            text-align: left;
+        }
+        .ae-project-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--ae-primary);
+        }
+        .ae-project-content { padding: 20px; }
+        .ae-project-content h4 { color: var(--ae-dark); margin-top: 0; font-size: 1.4em; }
+        .ae-project-content a { font-weight: 700; color: var(--ae-primary); }
+
+
+        /* --- Skills and Competencies --- */
+        .ae-section-title {
+            font-family: 'Chivo', sans-serif;
+            font-size: 2.5em;
+            color: var(--ae-dark);
+            margin-bottom: 50px;
+        }
+        
+        .ae-skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        .ae-skill-card {
+            background: white;
+            padding: 25px;
+            border-right: 5px solid var(--ae-primary);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: left;
+        }
+        .ae-skill-card h4 { color: var(--ae-dark); margin-top: 0; }
+        .ae-skill-card p { font-size: 0.9em; }
+
+        /* --- Call to Action (CTA) --- */
+        .ae-cta-section {
+            background: var(--ae-primary);
+            padding: 70px 0;
+            text-align: center;
+            color: white;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+        }
+        .ae-cta-btn {
+            display: inline-block;
+            background: var(--ae-dark);
+            color: white;
+            padding: 16px 45px;
+            border-radius: 4px;
+            font-weight: 900;
+            font-size: 1.3em;
+            text-transform: uppercase;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.7);
+            transition: all 0.3s ease;
+        }
+        .ae-cta-btn:hover { background: var(--ae-secondary); color: var(--ae-dark); transform: scale(1.05); }
+
+        @media (max-width: 768px) {
+            .ae-profile-area { flex-direction: column; text-align: center; }
+            .ae-left-panel { width: 100%; padding-right: 0; border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.2); padding-bottom: 20px; }
+            .ae-contact-details { text-align: center; }
+            .ae-main-content { padding-top: 20px; }
+            .ae-header h1 { font-size: 2.8em; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="ae-header">
+        <div class="container">
+            <div class="ae-profile-area">
+                <div class="ae-left-panel">
+                    <img src="https://techorbitjobs.com/wp-content/uploads/2025/10/testimonial-4.webp" alt="Chris Taylor Profile" class="ae-profile-img">
+                    <div class="ae-contact-details">
+                        <p><strong>Location:</strong> Oklahoma, USA</p>
+                        <p><strong>Email:</strong> chris.taylor@example.com</p>
+                        <p><strong>LinkedIn:</strong> [Your LinkedIn URL]</p>
+                        <p><strong>Certifications:</strong> ISTQB, Certified Automation Prof.</p>
+                    </div>
+                </div>
+
+                <div class="ae-main-content">
+                    <div id="dynamicGreeting"></div>
+                    <h1>CHRIS TAYLOR</h1>
+                    <h2>CERTIFIED AUTOMATION ENGINEER</h2>
+                    <p>
+                        I am a dedicated Automation Engineer focused on streamlining complex processes across development and operations (DevOps/QA). I leverage robust scripting, CI/CD tools, and robotic process automation (RPA) to maximize efficiency, minimize human error, and accelerate delivery pipelines for enterprise software systems.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="skills" class="section">
+        <div class="container">
+            <h2 class="ae-section-title">TECHNICAL SKILLS & CORE COMPETENCIES</h2>
+            <div class="ae-skills-grid">
+                <div class="ae-skill-card">
+                    <h4>Scripting & Programming</h4>
+                    <p>Python (Selenium, Pytest), PowerShell, Bash, JavaScript.</p>
+                </div>
+                <div class="ae-skill-card">
+                    <h4>CI/CD & DevOps</h4>
+                    <p>Jenkins, GitLab CI, Azure DevOps, Docker, Infrastructure as Code (Terraform).</p>
+                </div>
+                <div class="ae-skill-card">
+                    <h4>Test Automation (QA)</h4>
+                    <p>Selenium WebDriver, Cypress, API Testing (Postman/Pytest), Test Case Generation.</p>
+                </div>
+                <div class="ae-skill-card">
+                    <h4>Process Automation (RPA)</h4>
+                    <p>UiPath/Automation Anywhere, workflow design, business process mapping.</p>
+                </div>
+            </div>
+
+            <h2 class="ae-section-title">FEATURED AUTOMATION PIPELINES</h2>
+            <div class="ae-project-grid">
+                <div class="ae-project-card">
+                    <img src="project1.png" alt="CI/CD Pipeline Visualization">
+                    <div class="ae-project-content">
+                        <h4>End-to-End CI/CD Pipeline (Jenkins/Terraform)</h4>
+                        <p>Built a fully automated CI/CD pipeline using Jenkins and Terraform, reducing deployment time from 2 hours to 10 minutes.</p>
+                        <a href="[Link to Architecture Diagram]">View Architecture</a>
+                    </div>
+                </div>
+                <div class="ae-project-card">
+                    <img src="project2.png" alt="Selenium Test Suite Dashboard">
+                    <div class="ae-project-content">
+                        <h4>Cross-Browser QA Test Suite (Python/Selenium)</h4>
+                        <p>Developed and maintained a Python-based Selenium test suite achieving 95% test coverage for critical user journeys.</p>
+                        <a href="[Link to Test Reporting Dashboard]">View Dashboard</a>
+                    </div>
+                </div>
+                <div class="ae-project-card">
+                    <img src="project3.png" alt="RPA Bot Workflow Diagram">
+                    <div class="ae-project-content">
+                        <h4>Financial Data Entry RPA Bot (UiPath)</h4>
+                        <p>Deployed an RPA bot to automate complex, high-volume financial data entry, eliminating 100% of manual data migration errors.</p>
+                        <a href="[Link to Documentation]">View Documentation</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="ae-cta-section">
+        <div class="container">
+            <h3>READY TO MAXIMIZE EFFICIENCY AND SPEED?</h3>
+            <a href="[Link to Contact/Project Inquiry]" class="ae-cta-btn">AUTOMATE WITH CHRIS</a>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const greetingElement = document.getElementById('dynamicGreeting');
+            const date = new Date();
+            const hour = date.getHours();
+            let greeting;
+            if (hour < 12) { greeting = 'Good morning!'; } 
+            else if (hour < 18) { greeting = 'Good afternoon!'; } 
+            else { greeting = 'Good evening!'; }
+            if (greetingElement) { greetingElement.textContent = greeting + ' Welcome to my portfolio,'; }
+        });
+    </script>
+</body>
+</html>
